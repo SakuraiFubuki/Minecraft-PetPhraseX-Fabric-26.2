@@ -97,6 +97,8 @@ public class PetPhraseConfigScreenX extends Screen {
     private EditBox createField(String value, String narrationKey) {
         EditBox box = new EditBox(this.font, this.layout.fieldX, 0, this.layout.fieldWidth, this.layout.fieldHeight,
                 PetPhraseLang.text(narrationKey));
+        // EditBox 预设 maxLength 为 32，会让较长的口癖/忽略标记被截断；改为不限制长度
+        box.setMaxLength(Integer.MAX_VALUE);
         box.setValue(value);
         return box;
     }
